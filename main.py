@@ -1,11 +1,14 @@
 from convert import image_to_ascii
+from particles import Particle
 
 import pygame
 pygame.init()
 
-
-
-imagePath = "assets/gradient-circle.png"
+radius = 60
+strength = 3
+spring = 0.05
+damping = 0.65
+imagePath = "assets/rubiks-cube.jpeg"
 blockWidth = 4
 ramp = " .:-=+*#%@"
 fontSize = 12
@@ -31,6 +34,21 @@ char_cache = []
 for i in range(len(ramp)):
     char_cache.append(font.render(ramp[i], True, (255, 255, 255)))
 
+particles = []
+
+for i in range(len(ascii_image)):
+    for j in range(len(ascii_image[i])):
+        if ascii_image[i][j] != " ":
+           character = ascii_image[i][j]
+           index = ramp.index(character)
+           rendered_character = char_cache[index]
+           
+           x = j * cell_width
+           y = i * cell_height
+           
+           particle = Particle(rendered_character,x,y)
+           particles.append(particle)
+
 while True: 
     for event in pygame.event.get():
         if event.type==pygame.QUIT:
@@ -39,18 +57,12 @@ while True:
     # clears screen
     screen.fill((0,0,0))
 
-    for i in range(len(ascii_image)):
-        for j in range(len(ascii_image[i])):
-            
-            character = ascii_image[i][j]
+    cursor = pygame.mouse.get_pos()
+    cursor_x, cursor_y = cursor
 
-            index = ramp.index(character)
-            rendered_character = char_cache[index]
-
-            x = j * cell_width
-            y = i * cell_height
-
-            screen.blit(rendered_character, (x, y))
+    for i in range(len(particles)):
+        particles[i].update(cursor_x, cursor_y, radius, strength, spring, damping)
+        particles[i].draw(screen)
         
     pygame.display.flip()
     clock.tick(60)
