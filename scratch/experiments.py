@@ -6,27 +6,11 @@ from PIL import Image
 rubiks = Image.open('./assets/rubiks-cube.jpeg')
 
 circle = Image.open('./assets/gradient-circle.png')
-
-
-print(rubiks.size)
+circle = circle.convert("RGB")
 
 arr = np.array(rubiks) # converts image to array
 
-print("arr: ")
-print(arr)
-
-
-"""print("lets get the rgb values for pixel coordinate (123, 123) from rubiks")
-# the array has [height, width, rgb]
-print(arr[123][123]) # prints [167  45  44]
-
-#now, to get a 2d array for each pixel's red channel value
-print(arr[:,:,0])
-
-#avg red intensity:
-print(arr[:,:,0].mean()) # gives 151 for rubiks, 148 for circle."""
-
-# computing brightness
+# computing luminance array
 
 arr = arr.astype(float)
 
@@ -39,3 +23,27 @@ luminance = 0.299*(red)+0.587*(green)+0.114*(blue)
 print(luminance.shape) #(height, width), size of img. e.g (332, 249) for rubiks instead of (249,332))
 print(luminance.min()) # 0 for cicle and rubiks because it has black
 print(luminance.max()) #255 for circle because it has pure white 254.43 for rubiks as it doesn have pure white
+
+shape = luminance.shape
+height, width = shape
+
+block_width = 4
+block_height = 2*block_width # characters tend to be twice as tall as their width.
+
+
+columns = width//block_width
+rows = height//block_height
+ramp = " .:-=+*#%@"
+
+for i in range(rows):
+    row = ""
+    for j in range(columns):
+        starting_pixel_row =  i*block_height
+        starting_pixel_column =  j*block_width
+        block = luminance[starting_pixel_row:(starting_pixel_row+8), starting_pixel_column:(starting_pixel_column+4)]
+        brightness = block.mean()
+        index = int((brightness/256)*10)
+        row=row + ramp[index]
+    print(row)
+
+
