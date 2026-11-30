@@ -35,15 +35,26 @@ columns = width//block_width
 rows = height//block_height
 ramp = " .:-=+*#%@"
 
+# loops through each row of ASCII characters 
 for i in range(rows):
     row = ""
+    # loops through each column of blocks in the row of characters
     for j in range(columns):
+        # finds the starting pixel row and columns for the block  to translate ASCII position into pixel region to compute mean luminance.
         starting_pixel_row =  i*block_height
         starting_pixel_column =  j*block_width
+        # each row represents block_height rows of pixels
+        
+        # extract the block of brightness values from the luminance array
+        # the first slice selects rows and the second selects columns
+        
         block = luminance[starting_pixel_row:(starting_pixel_row+8), starting_pixel_column:(starting_pixel_column+4)]
+        
         brightness = block.mean()
+
+        # index determines which character represents the block
         index = int((brightness/256)*10)
-        row=row + ramp[index]
+        row = row + ramp[index]
     print(row)
 
 
