@@ -1,10 +1,9 @@
-import PIL
+from PIL import Image
 import numpy as np
 
 def image_to_ascii(image_path, block_width, aspect_ratio, ramp):
 
-    # opens and displays image
-    from PIL import Image
+    # opens image 
     img = Image.open(image_path)
     img = img.convert("RGB")
 
@@ -29,7 +28,7 @@ def image_to_ascii(image_path, block_width, aspect_ratio, ramp):
     rows = height//block_height
 
     # loops through each row of ASCII characters
-    rowList = [] 
+    row_list = [] 
     for i in range(rows):
         row = ""
         # loops through each column of blocks in the row of characters
@@ -49,6 +48,6 @@ def image_to_ascii(image_path, block_width, aspect_ratio, ramp):
             # index determines which character represents the block
             index = int((brightness/256)*len(ramp))
             row = row + ramp[index]
-        rowList.append(row)
+        row_list.append(row)
 
-    return rowList
+    return row_list
