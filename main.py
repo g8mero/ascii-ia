@@ -7,7 +7,6 @@ pygame.init()
 
 imagePath = "assets/gradient-circle.png"
 blockWidth = 4
-aspectRatio = 2
 ramp = " .:-=+*#%@"
 fontSize = 12
 
@@ -27,6 +26,11 @@ pygame.display.set_caption("Image to ASCII")
 
 clock = pygame.time.Clock()
 
+char_cache = []
+
+for i in range(len(ramp)):
+    char_cache.append(font.render(ramp[i], True, (255, 255, 255)))
+
 while True: 
     for event in pygame.event.get():
         if event.type==pygame.QUIT:
@@ -34,9 +38,19 @@ while True:
     
     # clears screen
     screen.fill((0,0,0))
-    
+
+    for i in range(len(ascii_image)):
+        for j in range(len(ascii_image[i])):
+            
+            character = ascii_image[i][j]
+
+            index = ramp.index(character)
+            rendered_character = char_cache[index]
+
+            x = j * cell_width
+            y = i * cell_height
+
+            screen.blit(rendered_character, (x, y))
+        
     pygame.display.flip()
     clock.tick(60)
-        
-for i in range(len(ascii_art)):
-    print(ascii_art[i])
