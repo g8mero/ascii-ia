@@ -23,12 +23,10 @@ def image_to_ascii(image_path, block_width, aspect_ratio, ramp):
     shape = luminance.shape
     height, width = shape
 
-    block_width = block_width
-    block_height = round(int(block_width/aspect_ratio))
+    block_height = int(round(block_width*aspect_ratio))
 
     columns = width//block_width
     rows = height//block_height
-    ramp = ramp
 
     # loops through each row of ASCII characters
     rowList = [] 
