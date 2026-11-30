@@ -4,11 +4,10 @@ import numpy as np
 # opens and displays image
 from PIL import Image
 rubiks = Image.open('./assets/rubiks-cube.jpeg')
-
 circle = Image.open('./assets/gradient-circle.png')
 circle = circle.convert("RGB")
 
-arr = np.array(rubiks) # converts image to array
+arr = np.array(circle) # converts image to array
 
 # computing luminance array
 
@@ -48,12 +47,12 @@ for i in range(rows):
         # extract the block of brightness values from the luminance array
         # the first slice selects rows and the second selects columns
         
-        block = luminance[starting_pixel_row:(starting_pixel_row+8), starting_pixel_column:(starting_pixel_column+4)]
+        block = luminance[starting_pixel_row:(starting_pixel_row+block_height), starting_pixel_column:(starting_pixel_column+block_width)]
         
         brightness = block.mean()
 
         # index determines which character represents the block
-        index = int((brightness/256)*10)
+        index = int((brightness/256)*len(ramp))
         row = row + ramp[index]
     print(row)
 
